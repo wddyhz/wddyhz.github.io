@@ -881,7 +881,7 @@
       const nextBtn = document.getElementById('bgmNext');
 
       const audio = new Audio();
-      audio.preload = 'auto';
+      audio.preload = 'metadata';
 
       let idx = 0;
       let userPaused = false;
@@ -1052,6 +1052,16 @@
         const p = Math.min(1, audio.currentTime / d);
         paint(p);
         if (!seeking) seekEl.value = String(Math.round(p * 1000));
+      });
+
+      // 切到后台（切 App、锁屏、换标签页）立即暂停，省电省流量
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden || audio.paused) return;
+        audio.pause();
+        userPaused = true;
+        markPlaying(false);
+        showTip('♪ 已暂停，点一下继续');
+        persist();
       });
 
       // 启动：先试有声自动播放，被拦就静音预热 + 手势解锁
