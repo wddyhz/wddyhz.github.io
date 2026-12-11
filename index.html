@@ -4,7 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f3efe6" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <title>SLEEPWALK</title>
+  <meta name="description" content="SLEEPWALK · 日语学习笔记与 3D 小游戏等个人项目合集" />
+  <meta property="og:title" content="SLEEPWALK" />
+  <meta property="og:description" content="日语学习笔记与 3D 小游戏等个人项目合集" />
+  <meta property="og:image" content="https://wddyhz.github.io/bg.jpg" />
+  <link rel="preload" as="image" href="bg.jpg" media="(min-width: 1181px)" />
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('wddyhz:theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <style>
     :root {
       --bg: #f3efe6;
@@ -33,16 +47,139 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(36, 56, 107, 0.05), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(30, 111, 168, 0.05), transparent 34%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image: url("bg.jpg");
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       display: flex;
       flex-direction: column;
+    }
+
+    /* 中央柔光：压住插画、保住文字可读性，两侧插画仍可见 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 64% 80% at 50% 46%,
+        rgba(243, 239, 230, 0.95) 0%,
+        rgba(243, 239, 230, 0.88) 40%,
+        rgba(243, 239, 230, 0.46) 66%,
+        rgba(243, 239, 230, 0) 84%
+      );
+    }
+
+    /* ---------- 夜间模式 ---------- */
+    [data-theme="dark"] {
+      --bg: #141a2e;
+      --paper: #1c2440;
+      --paper-2: #232c4c;
+      --ink: #e6e9f2;
+      --sub: #a3abc0;
+      --faint: #7b839c;
+      --rule: #2d3757;
+      --rule-strong: #3b4669;
+      --ai: #4e6fc4;
+      --ai-soft: rgba(110, 145, 230, 0.18);
+      --sky: #6fd0ea;
+      --sky-soft: rgba(111, 208, 234, 0.14);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.2), 0 12px 28px -16px rgba(0, 0, 0, 0.6);
+      --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.3), 0 22px 42px -18px rgba(0, 0, 0, 0.75);
+      color-scheme: dark;
+    }
+    [data-theme="dark"] body { background-image: url("bg-night.jpg"); }
+    [data-theme="dark"] body::before {
+      background: radial-gradient(ellipse 64% 80% at 50% 46%,
+        rgba(20, 26, 46, 0.92) 0%, rgba(20, 26, 46, 0.8) 40%,
+        rgba(20, 26, 46, 0.35) 66%, rgba(20, 26, 46, 0) 84%);
+    }
+    [data-theme="dark"] body::after { mix-blend-mode: screen; opacity: 0.12; }
+    [data-theme="dark"] .card { background: rgba(28, 36, 64, 0.82); }
+    [data-theme="dark"] .cover img { filter: brightness(0.86) saturate(0.95); }
+    body, .card, .tag, .arrow { transition-property: background-color, color, border-color, box-shadow, transform; }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--sub);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+    .theme-btn:hover { color: var(--ink); transform: rotate(-15deg); }
+    .theme-btn svg { width: 17px; height: 17px; fill: currentColor; }
+    .theme-btn .sun { display: none; }
+    [data-theme="dark"] .theme-btn .sun { display: block; }
+    [data-theme="dark"] .theme-btn .moon { display: none; }
+    .hero-side { display: flex; align-items: center; gap: 14px; }
+
+    /* 纸张颗粒，增加触感 */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .37 0 0 0 0 .3 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap,
+    footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cover {
+      margin: -24px -22px 18px;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px 18px 0 0;
+      overflow: hidden;
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .card:hover .cover img {
+      transform: scale(1.04);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .hero, .card {
+      animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .card:nth-child(1) { animation-delay: 0.08s; }
+    .card:nth-child(2) { animation-delay: 0.16s; }
+    .card:nth-child(3) { animation-delay: 0.24s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero, .card { animation: none; }
     }
 
     .wrap {
@@ -167,7 +304,7 @@
 
     .meta {
       font-size: 13px;
-      color: var(--faint);
+      color: var(--sub);
       white-space: nowrap;
     }
 
@@ -181,7 +318,9 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      background: var(--paper);
+      background: rgba(255, 253, 247, 0.93);
+      -webkit-backdrop-filter: blur(6px) saturate(1.05);
+      backdrop-filter: blur(6px) saturate(1.05);
       border: 1px solid var(--rule);
       border-radius: 18px;
       padding: 24px 22px 22px;
@@ -286,8 +425,275 @@
       margin: 0 auto;
       padding: 0 24px 28px;
       font-size: 13px;
-      color: var(--faint);
+      color: var(--sub);
       letter-spacing: 0.04em;
+    }
+
+    /* ---------- 背景音乐播放器 ---------- */
+    .bgm {
+      position: fixed;
+      right: 22px;
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bgm-btn {
+      position: relative;
+      flex: none;
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: var(--ai);
+      color: #fffdf7;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -12px rgba(36, 56, 107, 0.85), 0 2px 6px rgba(31, 35, 48, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease;
+    }
+
+    .bgm-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -12px rgba(36, 56, 107, 0.95), 0 3px 8px rgba(31, 35, 48, 0.14);
+    }
+
+    .bgm-btn:active {
+      transform: scale(0.94);
+    }
+
+    .bgm-btn:focus-visible {
+      outline: 2px solid var(--ai);
+      outline-offset: 3px;
+    }
+
+    .bgm-ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .bgm-ring circle {
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .bgm-track {
+      stroke: rgba(255, 253, 247, 0.26);
+    }
+
+    .bgm-prog {
+      stroke: #fffdf7;
+      stroke-dasharray: 157.08;
+      stroke-dashoffset: 157.08;
+      transition: stroke-dashoffset 0.2s linear;
+    }
+
+    .bgm-icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      grid-area: 1 / 1;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .bgm .bgm-pause {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    .bgm.playing .bgm-play {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    .bgm.playing .bgm-pause {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .bgm-panel {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px 6px 14px;
+      border-radius: 999px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateX(10px) scale(0.96);
+      transform-origin: right center;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .bgm.on .bgm-panel {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .bgm-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+      max-width: 210px;
+    }
+
+    .bgm-meta b {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bgm-meta small {
+      font-size: 11.5px;
+      color: var(--faint);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bgm-nav {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--sub);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bgm-nav:hover {
+      background: var(--paper-2);
+      color: var(--ink);
+    }
+
+    .bgm-nav svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .bgm-seek {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 92px;
+      height: 18px;
+      margin: 0 2px 0 6px;
+      cursor: pointer;
+      flex: none;
+      --p: 0%;
+      background-color: transparent;
+      border: none;
+      padding: 0;
+      background-image: linear-gradient(var(--ai), var(--ai)), linear-gradient(var(--rule-strong), var(--rule-strong));
+      background-repeat: no-repeat;
+      background-position: 0 50%, 0 50%;
+      background-size: var(--p) 3px, 100% 3px;
+    }
+
+    .bgm-seek::-webkit-slider-runnable-track {
+      height: 3px;
+      border-radius: 2px;
+      background: transparent;
+    }
+
+    .bgm-seek::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      margin-top: -4.5px;
+      border-radius: 50%;
+      background: var(--ai);
+      box-shadow: 0 1px 3px rgba(31, 35, 48, 0.25);
+    }
+
+    .bgm-seek::-moz-range-track {
+      height: 3px;
+      border-radius: 2px;
+      background: transparent;
+    }
+
+    .bgm-seek::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: none;
+      border-radius: 50%;
+      background: var(--ai);
+    }
+
+    .bgm-seek:focus-visible {
+      outline: none;
+    }
+
+    .bgm-tip {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 12px);
+      white-space: nowrap;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #fffdf7;
+      background: var(--ai);
+      padding: 7px 13px;
+      border-radius: 999px;
+      box-shadow: 0 10px 22px -12px rgba(36, 56, 107, 0.9);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .bgm-tip.show {
+      opacity: 1;
+      transform: translateY(0);
+      animation: bgm-breathe 2.4s ease-in-out 0.25s infinite;
+    }
+
+    @keyframes bgm-breathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bgm-tip.show { animation: none; }
+    }
+
+    /* 窄屏：收起插画背景，回到轻渐变，避免与卡片抢视觉 */
+    @media (max-width: 1180px) {
+      body {
+        background-image:
+          radial-gradient(circle at 12% 8%, rgba(36, 56, 107, 0.05), transparent 36%),
+          radial-gradient(circle at 88% 18%, rgba(30, 111, 168, 0.05), transparent 34%);
+        background-attachment: scroll;
+      }
+      body::before {
+        display: none;
+      }
+      [data-theme="dark"] body {
+        background-image:
+          radial-gradient(circle at 12% 8%, rgba(110, 145, 230, 0.10), transparent 36%),
+          radial-gradient(circle at 88% 18%, rgba(111, 208, 234, 0.08), transparent 34%);
+      }
     }
 
     @media (max-width: 640px) {
@@ -296,6 +702,35 @@
       }
       .grid {
         grid-template-columns: 1fr;
+      }
+      .bgm {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+      .bgm-btn {
+        width: 50px;
+        height: 50px;
+      }
+      .bgm-seek {
+        width: 58px;
+        margin: 0 2px 0 4px;
+      }
+      .bgm-meta {
+        max-width: 118px;
+      }
+      .bgm-meta b {
+        font-size: 13px;
+      }
+      .bgm-panel {
+        padding: 4px 2px 4px 12px;
+        gap: 2px;
+      }
+      .bgm-nav {
+        width: 28px;
+        height: 28px;
+      }
+      footer {
+        padding-bottom: 92px;
       }
     }
   </style>
@@ -310,11 +745,18 @@
         <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
         <h1>SLEEPWALK</h1>
       </div>
-      <div class="meta" id="projectCount"></div>
+      <div class="hero-side">
+        <div class="meta" id="projectCount"></div>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="切换日间/夜间模式">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4 7 15.6l1.4 1.4-2.8 2.8zM15.6 7l2.8-2.8 1.4 1.4L17 8.4z" /></svg>
+        </button>
+      </div>
     </header>
 
     <section class="grid" id="projectGrid" aria-label="项目列表">
       <a class="card" href="https://wddyhz.github.io/japanese/">
+        <div class="cover"><img src="covers/japanese.jpg" alt="" loading="lazy" /></div>
         <div class="card-top">
           <span class="badge jp">日语学习</span>
           <span class="arrow" aria-hidden="true">→</span>
@@ -329,6 +771,7 @@
       </a>
 
       <a class="card" href="https://wddyhz.github.io/cxs/">
+        <div class="cover"><img src="covers/cxs.jpg" alt="" loading="lazy" /></div>
         <div class="card-top">
           <span class="badge game">3D 小游戏</span>
           <span class="arrow" aria-hidden="true">→</span>
@@ -346,7 +789,44 @@
 
   <footer>SLEEPWALK</footer>
 
+  <div class="bgm" id="bgm">
+    <div class="bgm-panel" id="bgmPanel">
+      <div class="bgm-meta">
+        <b id="bgmTitle">SLEEPWALK</b>
+        <small id="bgmArtist">ヒトリエ</small>
+      </div>
+      <input class="bgm-seek" id="bgmSeek" type="range" min="0" max="1000" step="1" value="0" aria-label="播放进度" />
+      <button class="bgm-nav" id="bgmPrev" type="button" aria-label="上一首">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14l-11-7z" /></svg>
+      </button>
+      <button class="bgm-nav" id="bgmNext" type="button" aria-label="下一首">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z" /></svg>
+      </button>
+    </div>
+    <button class="bgm-btn" id="bgmBtn" type="button" aria-label="播放背景音乐">
+      <svg class="bgm-ring" viewBox="0 0 56 56" aria-hidden="true">
+        <circle class="bgm-track" cx="28" cy="28" r="25" />
+        <circle class="bgm-prog" id="bgmProg" cx="28" cy="28" r="25" />
+      </svg>
+      <svg class="bgm-icon bgm-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" /></svg>
+      <svg class="bgm-icon bgm-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.3" /><rect x="13.4" y="5" width="3.6" height="14" rx="1.3" /></svg>
+    </button>
+    <div class="bgm-tip" id="bgmTip">♪ 点这里放点背景音乐</div>
+  </div>
+
   <script>
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    function applyTheme(t) {
+      document.documentElement.dataset.theme = t;
+      themeMeta.setAttribute('content', t === 'dark' ? '#141a2e' : '#f3efe6');
+    }
+    applyTheme(document.documentElement.dataset.theme);
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(t);
+      try { localStorage.setItem('wddyhz:theme', t); } catch (e) {}
+    });
+
     const countEl = document.getElementById('projectCount');
     const cards = document.querySelectorAll('#projectGrid .card');
     countEl.textContent = `共 ${cards.length} 个项目`;
@@ -378,6 +858,214 @@
         bubble.classList.remove('show');
       }, 1800);
     });
+
+    /* ---------- 背景音乐 ---------- */
+    (() => {
+      const TRACKS = [
+        { src: 'music/01-sleepwalk.mp3', title: 'SLEEPWALK', artist: 'ヒトリエ' },
+        { src: 'music/02-episode-33.mp3', title: 'Episode 33', artist: 'She Her Her Hers' },
+        { src: 'music/03-uchiage-hanabi.mp3', title: '打上花火', artist: 'DAOKO × 米津玄師' }
+      ];
+      const RING = 157.08;
+      const STORE = 'wddyhz:bgm';
+      const VOLUME = 0.28;
+
+      const box = document.getElementById('bgm');
+      const btn = document.getElementById('bgmBtn');
+      const tip = document.getElementById('bgmTip');
+      const titleEl = document.getElementById('bgmTitle');
+      const artistEl = document.getElementById('bgmArtist');
+      const progEl = document.getElementById('bgmProg');
+      const seekEl = document.getElementById('bgmSeek');
+      const prevBtn = document.getElementById('bgmPrev');
+      const nextBtn = document.getElementById('bgmNext');
+
+      const audio = new Audio();
+      audio.preload = 'auto';
+
+      let idx = 0;
+      let userPaused = false;
+      let seeking = false;
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+        if (Number.isInteger(saved.idx) && saved.idx >= 0 && saved.idx < TRACKS.length) idx = saved.idx;
+        userPaused = saved.paused === true;
+      } catch (e) {}
+
+      function persist() {
+        try {
+          localStorage.setItem(STORE, JSON.stringify({ idx, paused: userPaused }));
+        } catch (e) {}
+      }
+
+      function render() {
+        titleEl.textContent = TRACKS[idx].title;
+        artistEl.textContent = TRACKS[idx].artist;
+      }
+
+      function markPlaying(on) {
+        box.classList.toggle('playing', on);
+        if (on) box.classList.add('on');
+        btn.setAttribute('aria-label', on ? '暂停背景音乐' : '播放背景音乐');
+      }
+
+      function showTip(text) {
+        tip.textContent = text;
+        tip.classList.add('show');
+      }
+
+      function hideTip() {
+        tip.classList.remove('show');
+      }
+
+      function load(i) {
+        idx = i;
+        audio.src = TRACKS[i].src;
+        progEl.style.strokeDashoffset = String(RING);
+        seekEl.value = '0';
+        seekEl.style.setProperty('--p', '0%');
+        render();
+        persist();
+      }
+
+      function dropGestureListeners() {
+        GESTURES.forEach((ev) => window.removeEventListener(ev, onGesture, true));
+      }
+
+      function onGesture(e) {
+        const t = e.target;
+        if (t && t.closest && t.closest('#bgm')) return;
+        dropGestureListeners();
+        if (userPaused) return;
+        audio.muted = false;
+        audio.volume = VOLUME;
+        if (audio.paused) {
+          const p = audio.play();
+          if (p && p.catch) p.catch(() => {});
+        }
+        hideTip();
+        persist();
+      }
+
+      const GESTURES = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'];
+
+      function listenGesture() {
+        GESTURES.forEach((ev) => window.addEventListener(ev, onGesture, true));
+      }
+
+      // 有声自动播放被拒 → 静音起播，等第一个手势解锁音量
+      function quietStart() {
+        audio.muted = true;
+        const p = audio.play();
+        if (p && p.catch) {
+          p.then(() => {
+            markPlaying(true);
+            showTip('♪ 点一下页面，就有声音了');
+            listenGesture();
+          }).catch(() => {
+            audio.muted = false;
+            markPlaying(false);
+            showTip('♪ 点一下页面任意位置，音乐就来了');
+            listenGesture();
+          });
+        } else {
+          markPlaying(false);
+          showTip('♪ 点一下页面任意位置，音乐就来了');
+          listenGesture();
+        }
+      }
+
+      function playNow() {
+        audio.muted = false;
+        audio.volume = VOLUME;
+        const p = audio.play();
+        if (p && p.catch) {
+          p.then(() => {
+            userPaused = false;
+            markPlaying(true);
+            hideTip();
+            persist();
+          }).catch(() => quietStart());
+        }
+      }
+
+      function step(delta) {
+        dropGestureListeners();
+        load((idx + delta + TRACKS.length) % TRACKS.length);
+        userPaused = false;
+        playNow();
+      }
+
+      btn.addEventListener('click', () => {
+        dropGestureListeners();
+        if (audio.paused || audio.muted) {
+          playNow();
+        } else {
+          audio.pause();
+          userPaused = true;
+          markPlaying(false);
+          showTip('♪ 已暂停，点一下继续');
+          persist();
+        }
+      });
+
+      prevBtn.addEventListener('click', () => step(-1));
+      nextBtn.addEventListener('click', () => step(1));
+
+      // 拖动进度条：实时跳转，拖到最前面就是从开头继续放，不会静音也不会停
+      function seekTo(ratio) {
+        const d = audio.duration;
+        if (!d || !isFinite(d)) return;
+        const t = Math.max(0, Math.min(d - 0.2, ratio * d));
+        audio.currentTime = t;
+        paint(t / d);
+      }
+
+      // 同步外圈圆环 + 进度条已播部分
+      function paint(ratio) {
+        const p = Math.max(0, Math.min(1, ratio));
+        progEl.style.strokeDashoffset = String(RING * (1 - p));
+        seekEl.style.setProperty('--p', (p * 100).toFixed(2) + '%');
+      }
+
+      seekEl.addEventListener('input', () => {
+        seeking = true;
+        seekTo(Number(seekEl.value) / 1000);
+      });
+
+      seekEl.addEventListener('change', () => {
+        seeking = false;
+        if (audio.paused && !userPaused) playNow();
+      });
+
+      audio.addEventListener('ended', () => step(1));
+      audio.addEventListener('play', () => markPlaying(true));
+      audio.addEventListener('pause', () => markPlaying(false));
+      audio.addEventListener('error', () => {
+        markPlaying(false);
+        showTip('♪ 音频没加载出来，点一下重试');
+      });
+      audio.addEventListener('timeupdate', () => {
+        const d = audio.duration;
+        if (!d || !isFinite(d)) return;
+        const p = Math.min(1, audio.currentTime / d);
+        paint(p);
+        if (!seeking) seekEl.value = String(Math.round(p * 1000));
+      });
+
+      // 启动：先试有声自动播放，被拦就静音预热 + 手势解锁
+      render();
+      load(idx);
+      if (userPaused) {
+        markPlaying(false);
+        showTip('♪ 点一下，继续上次的歌');
+      } else {
+        audio.volume = VOLUME;
+        const p = audio.play();
+        if (p && p.catch) p.catch(() => quietStart());
+      }
+    })();
   </script>
 </body>
 </html>
