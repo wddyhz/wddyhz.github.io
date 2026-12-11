@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f3efe6" />
-  <title>wddyhz · 作品与网页导航</title>
+  <title>SLEEPWALK</title>
   <style>
     :root {
       --bg: #f3efe6;
@@ -17,8 +17,6 @@
       --rule-strong: #d5ccb9;
       --ai: #24386b;
       --ai-soft: #e8edf6;
-      --shu: #c0412e;
-      --shu-soft: #f7e5e0;
       --sky: #1e6fa8;
       --sky-soft: #e4f1fa;
       --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
@@ -37,7 +35,7 @@
       min-height: 100vh;
       background:
         radial-gradient(circle at 12% 8%, rgba(36, 56, 107, 0.05), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(192, 65, 46, 0.05), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(30, 111, 168, 0.05), transparent 34%),
         var(--bg);
       color: var(--ink);
       font-family: var(--sans);
@@ -57,15 +55,16 @@
 
     .hero {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding-bottom: 28px;
+      padding-bottom: 26px;
       border-bottom: 1px solid var(--rule-strong);
       margin-bottom: 36px;
     }
 
     .brand {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 16px;
@@ -74,32 +73,96 @@
     .seal {
       width: 52px;
       height: 52px;
+      border: none;
       border-radius: 14px;
       background: var(--ai);
       color: #fffdf7;
-      display: grid;
-      place-items: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
       font-family: var(--serif);
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
       box-shadow: 0 8px 20px -10px rgba(36, 56, 107, 0.65);
       flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .seal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(36, 56, 107, 0.78);
+    }
+
+    .seal:active {
+      transform: scale(0.95);
+    }
+
+    .seal:focus-visible {
+      outline: 2px solid var(--ai);
+      outline-offset: 3px;
+    }
+
+    .seal .d6,
+    .seal .d7 {
+      display: inline-block;
+    }
+
+    .seal.juggle .d6 {
+      animation: juggle-left 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    .seal.juggle .d7 {
+      animation: juggle-right 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes juggle-left {
+      0%, 100% { transform: translateY(0); }
+      25% { transform: translateY(-5px) rotate(-6deg); }
+      55% { transform: translateY(3px) rotate(4deg); }
+      80% { transform: translateY(-3px) rotate(-3deg); }
+    }
+
+    @keyframes juggle-right {
+      0%, 100% { transform: translateY(0); }
+      25% { transform: translateY(4px) rotate(6deg); }
+      55% { transform: translateY(-5px) rotate(-4deg); }
+      80% { transform: translateY(2px) rotate(3deg); }
+    }
+
+    .bubble {
+      position: absolute;
+      left: 0;
+      top: -42px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px) scale(0.94);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 8px 20px -10px rgba(31, 35, 48, 0.55);
+    }
+
+    .bubble.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     .hero h1 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(26px, 4vw, 34px);
+      font-size: clamp(28px, 4.2vw, 36px);
       font-weight: 700;
-      letter-spacing: 0.02em;
-      line-height: 1.2;
-    }
-
-    .hero p {
-      margin: 6px 0 0;
-      color: var(--sub);
-      font-size: 15px;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
     }
 
     .meta {
@@ -110,7 +173,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 24px;
     }
 
@@ -160,11 +223,6 @@
     .badge.jp {
       background: var(--ai-soft);
       color: var(--ai);
-    }
-
-    .badge.hist {
-      background: var(--shu-soft);
-      color: var(--shu);
     }
 
     .badge.game {
@@ -227,33 +285,17 @@
       max-width: 1040px;
       margin: 0 auto;
       padding: 0 24px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       font-size: 13px;
       color: var(--faint);
+      letter-spacing: 0.04em;
     }
 
-    footer a {
-      color: var(--sub);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    footer a:hover {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
-    }
-
-    @media (max-width: 860px) {
+    @media (max-width: 640px) {
+      .hero {
+        align-items: center;
+      }
       .grid {
         grid-template-columns: 1fr;
-      }
-      .hero {
-        flex-direction: column;
-        align-items: flex-start;
       }
     }
   </style>
@@ -262,16 +304,16 @@
   <main class="wrap">
     <header class="hero">
       <div class="brand">
-        <div class="seal" aria-hidden="true">W</div>
-        <div>
-          <h1>我的网页合集</h1>
-          <p>学习笔记与 3D 互动小游戏的统一入口</p>
-        </div>
+        <button class="seal" id="sealBtn" type="button" aria-label="67 彩蛋">
+          <span class="d6">6</span><span class="d7">7</span>
+        </button>
+        <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
+        <h1>SLEEPWALK</h1>
       </div>
-      <div class="meta">共 2 个项目</div>
+      <div class="meta" id="projectCount"></div>
     </header>
 
-    <section class="grid" aria-label="项目列表">
+    <section class="grid" id="projectGrid" aria-label="项目列表">
       <a class="card" href="https://wddyhz.github.io/japanese/">
         <div class="card-top">
           <span class="badge jp">日语学习</span>
@@ -302,9 +344,40 @@
     </section>
   </main>
 
-  <footer>
-    <span>wddyhz.github.io</span>
-    <a href="https://github.com/wddyhz" target="_blank" rel="noopener noreferrer">GitHub 主页 →</a>
-  </footer>
+  <footer>SLEEPWALK</footer>
+
+  <script>
+    const countEl = document.getElementById('projectCount');
+    const cards = document.querySelectorAll('#projectGrid .card');
+    countEl.textContent = `共 ${cards.length} 个项目`;
+
+    const sealBtn = document.getElementById('sealBtn');
+    const bubble = document.getElementById('bubble');
+    const lines = [
+      '6-7 👐',
+      '梦游中，勿扰',
+      '能跑就行',
+      '别点了，真没隐藏关卡',
+      '快去玩成小狮',
+      '功德 +1'
+    ];
+    let idx = 0;
+    let hideTimer = null;
+
+    sealBtn.addEventListener('click', () => {
+      sealBtn.classList.remove('juggle');
+      void sealBtn.offsetWidth;
+      sealBtn.classList.add('juggle');
+
+      bubble.textContent = lines[idx % lines.length];
+      idx++;
+      bubble.classList.add('show');
+
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        bubble.classList.remove('show');
+      }, 1800);
+    });
+  </script>
 </body>
 </html>
