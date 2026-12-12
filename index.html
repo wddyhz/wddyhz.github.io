@@ -10,7 +10,9 @@
   <meta property="og:title" content="SLEEPWALK" />
   <meta property="og:description" content="日语学习笔记、3D 小游戏与代码动画 MV 等个人项目合集" />
   <meta property="og:image" content="https://wddyhz.github.io/bg.jpg" />
-  <link rel="preload" as="image" href="bg.jpg" media="(min-width: 1181px)" />
+  <link rel="preload" as="image" href="covers/japanese.webp" />
+  <link rel="preload" as="image" href="covers/cxs.webp" />
+  <link rel="preload" as="image" href="covers/web-deploy.webp" />
   <script>
     (function () {
       var t = null;
@@ -51,10 +53,10 @@
       min-height: 100vh;
       background-color: var(--bg);
       background-image: url("bg.jpg");
+      background-image: url("bg.webp");
       background-size: cover;
       background-position: center top;
       background-repeat: no-repeat;
-      background-attachment: fixed;
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.6;
@@ -99,7 +101,10 @@
       --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.3), 0 22px 42px -18px rgba(0, 0, 0, 0.75);
       color-scheme: dark;
     }
-    [data-theme="dark"] body { background-image: url("bg-night.jpg"); }
+    [data-theme="dark"] body {
+      background-image: url("bg-night.jpg");
+      background-image: url("bg-night.webp");
+    }
     [data-theme="dark"] body::before {
       background: radial-gradient(ellipse 64% 80% at 50% 46%,
         rgba(20, 26, 46, 0.92) 0%, rgba(20, 26, 46, 0.8) 40%,
@@ -150,12 +155,47 @@
     }
 
     .cover {
+      position: relative;
       margin: -24px -22px 18px;
       aspect-ratio: 16 / 9;
       border-radius: 18px 18px 0 0;
       overflow: hidden;
-      background: var(--paper-2);
+      background: #ece5d5;
       border-bottom: 1px solid var(--rule);
+    }
+
+    /* 图没到之前先铺米色底 + 一道浅浅的光扫过，避免出现刺眼白块 */
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(100deg,
+        rgba(255, 255, 255, 0) 38%,
+        rgba(255, 255, 255, 0.5) 50%,
+        rgba(255, 255, 255, 0) 62%);
+      background-size: 240% 100%;
+      background-repeat: no-repeat;
+      animation: cover-sheen 1.5s linear infinite;
+    }
+
+    .cover.ready::after { display: none; }
+
+    @keyframes cover-sheen {
+      from { background-position: 180% 0; }
+      to { background-position: -80% 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cover::after { animation: none; }
+    }
+
+    [data-theme="dark"] .cover { background: #2b3450; }
+    [data-theme="dark"] .cover::after {
+      background-image: linear-gradient(100deg,
+        rgba(255, 255, 255, 0) 38%,
+        rgba(255, 255, 255, 0.12) 50%,
+        rgba(255, 255, 255, 0) 62%);
     }
 
     .cover img {
@@ -765,7 +805,7 @@
 
     <section class="grid" id="projectGrid" aria-label="项目列表">
       <a class="card" href="https://wddyhz.github.io/japanese/">
-        <div class="cover"><img src="covers/japanese.jpg" alt="" loading="lazy" /></div>
+        <div class="cover"><img src="covers/japanese.webp" alt="" decoding="async" fetchpriority="high" /></div>
         <div class="card-top">
           <span class="badge jp">日语学习</span>
           <span class="arrow" aria-hidden="true">→</span>
@@ -780,7 +820,7 @@
       </a>
 
       <a class="card" href="https://wddyhz.github.io/cxs/">
-        <div class="cover"><img src="covers/cxs.jpg" alt="" loading="lazy" /></div>
+        <div class="cover"><img src="covers/cxs.webp" alt="" decoding="async" fetchpriority="high" /></div>
         <div class="card-top">
           <span class="badge game">3D 小游戏</span>
           <span class="arrow" aria-hidden="true">→</span>
@@ -795,7 +835,7 @@
       </a>
 
       <a class="card" href="https://wddyhz.github.io/web-deploy/">
-        <div class="cover"><img src="covers/web-deploy.jpg" alt="" loading="lazy" /></div>
+        <div class="cover"><img src="covers/web-deploy.webp" alt="" decoding="async" fetchpriority="high" /></div>
         <div class="card-top">
           <span class="badge mv">代码动画</span>
           <span class="arrow" aria-hidden="true">→</span>
@@ -855,6 +895,18 @@
     const cards = document.querySelectorAll('#projectGrid .card');
     countEl.textContent = `共 ${cards.length} 个项目`;
 
+    // 封面图下载完成后停掉占位处的扫光，交回真图
+    document.querySelectorAll('#projectGrid .cover').forEach((cover) => {
+      const img = cover.querySelector('img');
+      if (!img) return;
+      const done = () => cover.classList.add('ready');
+      if (img.complete && img.naturalWidth > 0) done();
+      else {
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      }
+    });
+
     const sealBtn = document.getElementById('sealBtn');
     const bubble = document.getElementById('bubble');
     const lines = [
@@ -905,7 +957,8 @@
       const nextBtn = document.getElementById('bgmNext');
 
       const audio = new Audio();
-      audio.preload = 'metadata';
+      // 一开始一个字节都不下，先把首屏（背景 + 封面）的带宽让出来
+      audio.preload = 'none';
 
       let idx = 0;
       let userPaused = false;
@@ -945,13 +998,36 @@
 
       function load(i) {
         idx = i;
-        audio.src = TRACKS[i].src;
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
         progEl.style.strokeDashoffset = String(RING);
         seekEl.value = '0';
         seekEl.style.setProperty('--p', '0%');
         render();
         persist();
       }
+
+      // 真正要播的时候才把音频地址挂上去（此时才开始下载）
+      function ensureSrc() {
+        audio.preload = 'auto';
+        if (!audio.getAttribute('src')) audio.src = TRACKS[idx].src;
+      }
+
+      // 等首屏图都下完、页面闲着的时候，才悄悄取个头信息（只有几 KB），进度条长度才准
+      function warmMeta() {
+        if (audio.getAttribute('src')) return;
+        audio.preload = 'metadata';
+        audio.src = TRACKS[idx].src;
+      }
+      function scheduleWarm() {
+        setTimeout(() => {
+          if ('requestIdleCallback' in window) requestIdleCallback(warmMeta, { timeout: 8000 });
+          else warmMeta();
+        }, 6000);
+      }
+      if (document.readyState === 'complete') scheduleWarm();
+      else window.addEventListener('load', scheduleWarm, { once: true });
 
       function dropGestureListeners() {
         GESTURES.forEach((ev) => window.removeEventListener(ev, onGesture, true));
@@ -962,6 +1038,7 @@
         if (t && t.closest && t.closest('#bgm')) return;
         dropGestureListeners();
         if (userPaused) return;
+        ensureSrc();
         audio.muted = false;
         audio.volume = VOLUME;
         if (audio.paused) {
@@ -980,6 +1057,7 @@
 
       // 有声自动播放被拒 → 静音起播，等第一个手势解锁音量
       function quietStart() {
+        ensureSrc();
         audio.muted = true;
         const p = audio.play();
         if (p && p.catch) {
@@ -1001,6 +1079,7 @@
       }
 
       function playNow() {
+        ensureSrc();
         audio.muted = false;
         audio.volume = VOLUME;
         const p = audio.play();
@@ -1088,16 +1167,16 @@
         persist();
       });
 
-      // 启动：先试有声自动播放，被拦就静音预热 + 手势解锁
+      // 启动：只把界面摆好，不下音频；等第一次点击/滚动才真正开始下载并播放
       render();
       load(idx);
+      markPlaying(false);
       if (userPaused) {
-        markPlaying(false);
         showTip('♪ 点一下，继续上次的歌');
       } else {
         audio.volume = VOLUME;
-        const p = audio.play();
-        if (p && p.catch) p.catch(() => quietStart());
+        showTip('♪ 点一下页面，音乐就来了');
+        listenGesture();
       }
     })();
   </script>
