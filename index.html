@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#f3efe6" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <title>SLEEPWALK</title>
-  <meta name="description" content="SLEEPWALK · 日语学习笔记、3D 小游戏与代码动画 MV 等个人项目合集" />
+  <meta name="description" content="SLEEPWALK · 日语学习笔记、3D 小游戏、代码动画 MV 与浏览器轻量工具箱等个人项目合集" />
   <meta property="og:title" content="SLEEPWALK" />
-  <meta property="og:description" content="日语学习笔记、3D 小游戏与代码动画 MV 等个人项目合集" />
+  <meta property="og:description" content="日语学习笔记、3D 小游戏、代码动画 MV 与浏览器轻量工具箱等个人项目合集" />
   <meta property="og:image" content="https://wddyhz.github.io/bg.jpg" />
   <link rel="preload" as="image" href="covers/japanese.webp" />
   <link rel="preload" as="image" href="covers/cxs.webp" />
   <link rel="preload" as="image" href="covers/web-deploy.webp" />
+  <link rel="preload" as="image" href="covers/drop-workbench.webp" />
   <script>
     (function () {
       var t = null;
@@ -37,6 +38,8 @@
       --sky-soft: #e4f1fa;
       --akane: #a23346;
       --akane-soft: #f7e8eb;
+      --moss: #2f6b55;
+      --moss-soft: #e6f2ed;
       --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
       --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
       --shadow: 0 2px 6px rgba(31, 35, 48, 0.04), 0 12px 28px -16px rgba(31, 35, 48, 0.16);
@@ -97,6 +100,8 @@
       --sky-soft: rgba(111, 208, 234, 0.14);
       --akane: #eb8a9b;
       --akane-soft: rgba(235, 138, 155, 0.16);
+      --moss: #72cfa9;
+      --moss-soft: rgba(114, 207, 169, 0.14);
       --shadow: 0 2px 6px rgba(0, 0, 0, 0.2), 0 12px 28px -16px rgba(0, 0, 0, 0.6);
       --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.3), 0 22px 42px -18px rgba(0, 0, 0, 0.75);
       color-scheme: dark;
@@ -221,6 +226,7 @@
     .card:nth-child(1) { animation-delay: 0.08s; }
     .card:nth-child(2) { animation-delay: 0.16s; }
     .card:nth-child(3) { animation-delay: 0.24s; }
+    .card:nth-child(4) { animation-delay: 0.32s; }
 
     @media (prefers-reduced-motion: reduce) {
       .hero, .card { animation: none; }
@@ -416,6 +422,11 @@
     .badge.mv {
       background: var(--akane-soft);
       color: var(--akane);
+    }
+
+    .badge.tool {
+      background: var(--moss-soft);
+      color: var(--moss);
     }
 
     .arrow {
@@ -846,6 +857,21 @@
           <span class="tag">/web-deploy/</span>
           <span class="tag">Canvas</span>
           <span class="tag">音画同步</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://wddyhz.github.io/drop-workbench/">
+        <div class="cover"><img src="covers/drop-workbench.webp" alt="" decoding="async" fetchpriority="high" /></div>
+        <div class="card-top">
+          <span class="badge tool">实用工具</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+        <h2>若只工具箱</h2>
+        <p>纯浏览器凑合用的静态工具箱（PDF、批量改名、轻量 OCR/抠图/转码）。受限于浏览器沙箱，大视频转码慢、复杂排版和中文识别精度有限——仅适合临时应急或甩链接给别人用，有条件直接上 AI。</p>
+        <div class="tags">
+          <span class="tag">/drop-workbench/</span>
+          <span class="tag">纯前端 WASM</span>
+          <span class="tag">有条件直接上 AI</span>
         </div>
       </a>
     </section>
