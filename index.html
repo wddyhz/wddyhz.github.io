@@ -14,6 +14,7 @@
   <link rel="preload" as="image" href="covers/cxs.webp" />
   <link rel="preload" as="image" href="covers/web-deploy.webp" />
   <link rel="preload" as="image" href="covers/drop-workbench.webp" />
+  <link rel="preload" as="image" href="covers/qwerty-learner.webp" />
   <script>
     (function () {
       var t = null;
@@ -40,6 +41,8 @@
       --akane-soft: #f7e8eb;
       --moss: #2f6b55;
       --moss-soft: #e6f2ed;
+      --plum: #5d4b8c;
+      --plum-soft: #efecf7;
       --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
       --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
       --shadow: 0 2px 6px rgba(31, 35, 48, 0.04), 0 12px 28px -16px rgba(31, 35, 48, 0.16);
@@ -102,6 +105,8 @@
       --akane-soft: rgba(235, 138, 155, 0.16);
       --moss: #72cfa9;
       --moss-soft: rgba(114, 207, 169, 0.14);
+      --plum: #b5a6eb;
+      --plum-soft: rgba(167, 148, 232, 0.16);
       --shadow: 0 2px 6px rgba(0, 0, 0, 0.2), 0 12px 28px -16px rgba(0, 0, 0, 0.6);
       --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.3), 0 22px 42px -18px rgba(0, 0, 0, 0.75);
       color-scheme: dark;
@@ -227,6 +232,7 @@
     .card:nth-child(2) { animation-delay: 0.16s; }
     .card:nth-child(3) { animation-delay: 0.24s; }
     .card:nth-child(4) { animation-delay: 0.32s; }
+    .card:nth-child(5) { animation-delay: 0.40s; }
 
     @media (prefers-reduced-motion: reduce) {
       .hero, .card { animation: none; }
@@ -427,6 +433,11 @@
     .badge.tool {
       background: var(--moss-soft);
       color: var(--moss);
+    }
+
+    .badge.en {
+      background: var(--plum-soft);
+      color: var(--plum);
     }
 
     .arrow {
@@ -872,6 +883,21 @@
           <span class="tag">/drop-workbench/</span>
           <span class="tag">纯前端 WASM</span>
           <span class="tag">有条件直接上 AI</span>
+        </div>
+      </a>
+
+      <a class="card" href="https://wddyhz.github.io/qwerty-learner/">
+        <div class="cover"><img src="covers/qwerty-learner.webp" alt="" decoding="async" fetchpriority="high" /></div>
+        <div class="card-top">
+          <span class="badge en">英语打字</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </div>
+        <h2>Qwerty Learner · 单词与打字练习</h2>
+        <p>边敲键盘打字、边背单词的开源练习工具（基于 RealKai42/qwerty-learner 部署）。内置四六级、考研、雅思与程序员常用词库，支持音标发音、默写模式与速度统计。</p>
+        <div class="tags">
+          <span class="tag">/qwerty-learner/</span>
+          <span class="tag">打字练习</span>
+          <span class="tag">背单词</span>
         </div>
       </a>
     </section>
